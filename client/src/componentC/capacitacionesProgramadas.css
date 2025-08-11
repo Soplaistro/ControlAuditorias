@@ -1,0 +1,64 @@
+.panel-fondo {
+  position: fixed;
+  z-index: 1000;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(32, 50, 57, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s;
+}
+.panel-detalle {
+  background: #22384e;
+  padding: 2em 2.5em;
+  border-radius: 18px;
+  box-shadow: 0 6px 32px rgba(0,0,0,0.18);
+  min-width: 320px;
+  color: #fff;
+  max-width: 90vw;
+  animation: slideIn 0.2s;
+}
+@keyframes fadeIn {
+  from { opacity: 0;}
+  to { opacity: 1;}
+}
+@keyframes slideIn {
+  from { transform: translateY(-40px); opacity: 0;}
+  to { transform: translateY(0); opacity: 1;}
+}
+.tabla-programacion-cap {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+  background: #fff;
+  color: #22384e;
+}
+.tabla-programacion-cap th, .tabla-programacion-cap td {
+  border: 1px solid #e1e1e1;
+  padding: 8px 10px;
+}
+.tabla-programacion-cap th {
+  background: #f1f7fb;
+}
+.btn-tabla {
+  background: #53a8b6;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 18px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-tabla:hover {
+  background: #377c85;
+}
+@media (max-width: 600px) {
+  .panel-detalle {
+    padding: 1em 0.8em;
+    min-width: 180px;
+  }
+  .tabla-programacion-cap th, .tabla-programacion-cap td {
+    font-size: 0.93em;
+    padding: 5px 4px;
+  }
+}

@@ -1,0 +1,74 @@
+body {
+  background: linear-gradient(120deg, #d4d3be, #f0f4f8);
+  background-size: 200% 200%;
+  animation: animateBg 15s ease infinite;
+}
+
+@keyframes animateBg {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.login-panel {
+  width: 100%;
+  max-width: 400px;
+  animation: fadeSlideIn 0.8s ease-out;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-panel:hover {
+  transform: scale(1.015);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+input.form-control {
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+input.form-control:focus {
+  box-shadow: 0 0 0 0.25rem rgba(66, 133, 244, 0.25);
+  border-color: #4285f4;
+}
+
+button.btn-primary,
+button.btn-success {
+  transition: all 0.2s ease;
+  font-weight: bold;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+}
+
+button.btn-primary:hover,
+button.btn-success:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+button.btn-primary:active,
+button.btn-success:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.btn-link {
+  text-decoration: none;
+  color: #325fff;
+  transition: color 0.2s ease;
+}
+
+.btn-link:hover {
+  color: #0033cc;
+  text-decoration: underline;
+}
