@@ -11,7 +11,7 @@ function CertificadosPanel({ empleado, onClose }) {
 
   useEffect(() => {
     if (empleado) {
-      axios.get(`http://localhost:3001/certificados/${empleado.nomina}`)
+      axios.get(`http://192.168.137.34:3001/certificados/${empleado.nomina}`)
         .then(res => setCertificados(res.data))
         .catch(() => setCertificados([]));
     }
@@ -22,19 +22,19 @@ function CertificadosPanel({ empleado, onClose }) {
       Swal.fire({ icon: "warning", title: "Completa todos los campos del certificado" });
       return;
     }
-    axios.post('http://localhost:3001/certificados', {
+    axios.post('http://192.168.137.34:3001/certificados', {
       nomina: empleado.nomina,
       ...nuevoCert
     }).then(() => {
       setNuevoCert({ nombre_certificado: '', fecha: '' });
-      axios.get(`http://localhost:3001/certificados/${empleado.nomina}`)
+      axios.get(`http://192.168.137.34:3001/certificados/${empleado.nomina}`)
         .then(res => setCertificados(res.data));
       Swal.fire({ icon: "success", title: "Certificado agregado" });
     });
   };
 
   const eliminarCert = (nomina) => {
-    axios.delete(`http://localhost:3001/certificados/${nomina}`)
+    axios.delete(`http://l192.168.137.34:3001/certificados/${nomina}`)
       .then(() => {
         setCertificados(certificados.filter(c => c.nomina !== nomina));
         Swal.fire({ icon: "success", title: "Certificado eliminado" });

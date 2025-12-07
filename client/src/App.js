@@ -60,7 +60,6 @@ function Home({
   const handleClickInventario = () => {
     navigate("/login-inventario");
   };
-
   return (
     <div className="container ">
       <div className="card text-center">
@@ -79,10 +78,18 @@ function Home({
 
           <div className="input-group mb-3">
             <span className="input-group-text" id="basic-addon1">Nombre</span>
-            <input type="text"
-              onChange={(e) => setNombre(e.target.value)}
+            <input
+              type="text"
+              onChange={(e) => {
+                const soloLetras = e.target.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, "");
+                setNombre(soloLetras);
+              }}
               value={nombre}
-              className="form-control" placeholder="Agrega un Nombre" aria-label="Username" aria-describedby="basic-addon1" />
+              className="form-control"
+              placeholder="Agrega un Nombre"
+              aria-label="Username"
+              aria-describedby="basic-addon1"
+            />
           </div>
 
           <div className="input-group mb-3">
@@ -358,7 +365,7 @@ function App() {
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    axios.get("http://localhost:3001/empleados")
+    axios.get("http://192.168.137.34:3001/empleados")
       .then(res => setEmpleados(res.data))
       .catch(err => console.error("Error al traer empleados:", err));
   }, []);
@@ -397,7 +404,7 @@ function App() {
   };
 
   const add = () => {
-    axios.post("http://localhost:3001/empleados/create", {
+    axios.post("http://192.168.137.34:3001/empleados/create", {
       nomina: nomina,
       nombre: nombre,
       certificado: certificado,
@@ -430,7 +437,7 @@ function App() {
   }
 
   const update = () => {
-    axios.put("http://localhost:3001/empleados/update", {
+    axios.put("http://192.168.137.34:3001/empleados/update", {
       nomina: nomina,
       nombre: nombre,
       certificado: certificado,
@@ -474,7 +481,7 @@ function App() {
       cancelButtonText: "Cancelar"
     }).then((result) => {
       if (result.isConfirmed) {
-        axios.delete(`http://localhost:3001/empleados/delete/${val.nomina}`)
+        axios.delete(`http://192.168.137.34:3001/empleados/delete/${val.nomina}`)
           .then(() => {
             getEmpleados();
             limpiarCampos();
@@ -543,7 +550,7 @@ function App() {
   }
 
   const getEmpleados = () => {
-    axios.get("http://localhost:3001/empleados").then((response) => {
+    axios.get("http://192.168.137.34:3001/empleados").then((response) => {
       setEmpleados(response.data);
     })
   }

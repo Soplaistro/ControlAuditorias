@@ -23,7 +23,7 @@ function CapacitacionesPanel({ empleado, onClose }) {
   const [capacitacionesFiltradas, setCapacitacionesFiltradas] = useState([]);
 
   const obtenerCapacitaciones = (nomina) => {
-    axios.get(`http://localhost:3001/capacitaciones/${nomina}`)
+    axios.get(`http://192.168.137.34:3001/capacitaciones/${nomina}`)
       .then(res => setCapacitaciones(res.data))
       .catch(() => setCapacitaciones([]));
   };
@@ -55,7 +55,7 @@ function CapacitacionesPanel({ empleado, onClose }) {
       Swal.fire({ icon: "warning", title: "Completa todos los campos de la capacitación" });
       return;
     }
-    axios.post('http://localhost:3001/capacitaciones', {
+    axios.post('http://192.168.137.34:3001/capacitaciones', {
       nomina: empleado.nomina,
       ...nuevaCap
     }).then(() => {
@@ -84,7 +84,7 @@ function CapacitacionesPanel({ empleado, onClose }) {
       cancelButtonText: 'Cancelar'
     }).then((result) => {
       if (result.isConfirmed) {
-        axios.delete(`http://localhost:3001/capacitaciones/${id}`)
+        axios.delete(`http://192.168.137.34:3001/capacitaciones/${id}`)
           .then(() => {
             setCapacitaciones(capacitaciones.filter(c => c.id !== id));
             if (capacitacionSeleccionada && capacitacionSeleccionada.id === id) {
@@ -107,7 +107,7 @@ function CapacitacionesPanel({ empleado, onClose }) {
   };
 
   const guardarEdicion = () => {
-    axios.put(`http://localhost:3001/capacitaciones/${capEdit.id}`, {
+    axios.put(`http://192.168.137.34:3001/capacitaciones/${capEdit.id}`, {
       ...capEdit,
       nomina: empleado.nomina
     }).then(() => {

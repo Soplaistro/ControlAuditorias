@@ -853,6 +853,6 @@ app.get("/exportar-excel", async (req, res) => {
 });
 
 app.listen(3001, '0.0.0.0', () => {
-  console.log('Server corriendo en el puerto 3001, accesible en red local');
+  console.log('Server corriendo en el puerto 3001');
 });
 
